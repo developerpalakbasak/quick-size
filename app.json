@@ -1,18 +1,20 @@
 {
   "expo": {
-    "name": "Photo-Compressor",
-    "slug": "Photo-Compressor",
+    "name": "Quick Size",
+    "slug": "quick-size",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "photocompressor",
+    "scheme": "quicksize",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.thetasofts.quicksize",
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.thetasofts.quicksize",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#2563EB",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -28,15 +30,39 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#2563EB",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 140
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Quick Size to select photos from your gallery for compression and resizing."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Quick Size to save compressed photos to your gallery.",
+          "savePhotosPermission": "Allow Quick Size to save compressed photos to your gallery."
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713"
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "company": "Thetasofts",
+      "website": "https://www.thetasofts.com/"
     }
   }
 }
