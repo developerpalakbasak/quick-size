@@ -10,12 +10,24 @@ const GRADLE_PROPERTIES_PATH = path.join(ANDROID_DIR, 'gradle.properties');
 const PROGUARD_RULES_PATH = path.join(ANDROID_DIR, 'app', 'proguard-rules.pro');
 
 const PROGUARD_MARKER = '# Expo modules fix for R8';
+const WORKMANAGER_MARKER = '# AndroidX WorkManager / Room / Ads fix for R8';
 const EXTRA_PROGUARD_RULES = `
 ${PROGUARD_MARKER}
 -keep class expo.modules.** { *; }
 -keep class kotlin.reflect.jvm.internal.** { *; }
 -dontwarn expo.modules.**
 -dontwarn kotlin.reflect.jvm.internal.**
+`;
+const WORKMANAGER_PROGUARD_RULES = `
+${WORKMANAGER_MARKER}
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep class androidx.work.impl.WorkDatabase { *; }
+-keep class androidx.work.impl.WorkDatabase_Impl { *; }
+-keep class androidx.work.** { *; }
+-keep class androidx.startup.** { *; }
+-keep class com.google.android.gms.ads.** { *; }
+-dontwarn androidx.work.**
+-dontwarn androidx.room.**
 `;
 
 function printUsage() {
@@ -158,13 +170,22 @@ function patchProguardRules() {
     throw new Error(`Could not find proguard-rules.pro at ${PROGUARD_RULES_PATH}`);
   }
 
-  const existing = fs.readFileSync(PROGUARD_RULES_PATH, 'utf8');
-  if (existing.includes(PROGUARD_MARKER)) {
+  let existing = fs.readFileSync(PROGUARD_RULES_PATH, 'utf8');
+  let additions = '';
+
+  if (!existing.includes(PROGUARD_MARKER)) {
+    additions += EXTRA_PROGUARD_RULES;
+  }
+  if (!existing.includes(WORKMANAGER_MARKER)) {
+    additions += WORKMANAGER_PROGUARD_RULES;
+  }
+
+  if (!additions) {
     return;
   }
 
   console.log('📝 Adding R8 keep rules to proguard-rules.pro...');
-  fs.appendFileSync(PROGUARD_RULES_PATH, EXTRA_PROGUARD_RULES);
+  fs.appendFileSync(PROGUARD_RULES_PATH, additions);
 }
 
 function patchBuildGradle(universal) {
