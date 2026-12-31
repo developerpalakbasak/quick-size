@@ -132,7 +132,13 @@ export default function HomeScreen() {
       showsVerticalScrollIndicator={false}>
       <View style={styles.header}>
         <View style={styles.titleRow}>
-          <Text style={[styles.title, { color: theme.text }]}>{APP_INFO.name}</Text>
+          <Text
+            style={[styles.title, { color: theme.text }]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.75}>
+            {APP_INFO.name}
+          </Text>
           <Pressable
             onPress={() => router.push('/about')}
             hitSlop={8}
@@ -290,8 +296,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 12,
   },
   aboutPill: {
+    flexShrink: 0,
     paddingHorizontal: 12,
     paddingVertical: 5,
     borderRadius: 999,
@@ -302,6 +310,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   title: {
+    flex: 1,
+    flexShrink: 1,
     fontSize: 30,
     fontWeight: '800',
     letterSpacing: -0.5,
@@ -312,18 +322,17 @@ const styles = StyleSheet.create({
   },
   grid: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
+    alignItems: 'stretch',
     gap: 12,
     marginBottom: 26,
   },
   toolCard: {
-    width: '48%',
+    flex: 1,
+    minWidth: 0,
     borderRadius: 18,
     borderWidth: 1,
     padding: 16,
     minHeight: 142,
-    justifyContent: 'space-between',
   },
   badgeBox: {
     width: 42,
